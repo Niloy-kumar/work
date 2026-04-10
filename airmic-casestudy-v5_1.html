@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AirMic – UX Case Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --p:   #6D3FD8;
+  --p2:  #8B5CF6;
+  --pg:  linear-gradient(135deg,#7B52E8 0%,#5E36D4 100%);
+  --bg:  #F4F3F8;
+  --w:   #FFFFFF;
+  --ink: #18181B;
+  --sub: #71717A;
+  --sep: #E4E4E7;
+  --r:   20px;
+  --sf:  'Sora', -apple-system, sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--sf);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;min-font-size:15px;}
+
+/* ── UTILS ── */
+.w{max-width:1180px;margin:0 auto;padding:0 52px;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.col{display:flex;flex-direction:column;gap:16px;}
+
+/* ── CARDS ── */
+.card{background:var(--w);border-radius:var(--r);padding:36px;border:1px solid var(--sep);}
+.card.dark{background:var(--ink);border-color:transparent;}
+.card.purple{background:var(--p);border-color:transparent;}
+.card.grad{background:linear-gradient(135deg,#7B52E8,#5E36D4);border-color:transparent;}
+.card.tint{background:rgba(109,63,216,.06);border-color:rgba(109,63,216,.15);}
+
+/* ── TYPE ── */
+.label{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sub);}
+.label.purple{color:var(--p);}
+.xl{font-size:80px;font-weight:800;line-height:.95;letter-spacing:-.04em;}
+.h1{font-size:56px;font-weight:800;line-height:1.0;letter-spacing:-.035em;}
+.h2{font-size:40px;font-weight:700;line-height:1.05;letter-spacing:-.025em;}
+.h3{font-size:28px;font-weight:700;line-height:1.15;letter-spacing:-.02em;}
+.h4{font-size:22px;font-weight:600;line-height:1.2;letter-spacing:-.015em;}
+.body{font-size:16px;line-height:1.7;color:var(--sub);}
+.body.sm{font-size:15px;}
+.body.w{color:rgba(255,255,255,.65);}
+.num{font-size:72px;font-weight:800;letter-spacing:-.05em;line-height:1;}
+.num.purple{color:var(--p);}
+.num.white{color:#fff;}
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:99;
+  background:rgba(244,243,248,.88);
+  backdrop-filter:blur(20px) saturate(180%);
+  border-bottom:1px solid var(--sep);
+  padding:0 52px;height:56px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.logo-mark{
+  width:30px;height:30px;border-radius:8px;
+  background:var(--pg);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 10px rgba(94,54,212,.35);
+}
+.logo-mark svg{width:17px;height:17px;}
+.logo-name{font-size:16px;font-weight:700;color:var(--ink);}
+.nav-r{display:flex;align-items:center;gap:4px;}
+.nl{font-size:15px;font-weight:500;color:var(--sub);padding:6px 14px;border-radius:10px;text-decoration:none;transition:.15s;}
+.nl:hover{background:rgba(0,0,0,.06);color:var(--ink);}
+.ncta{font-size:15px;font-weight:600;color:#fff;background:var(--pg);padding:8px 20px;border-radius:100px;text-decoration:none;margin-left:8px;box-shadow:0 2px 12px rgba(94,54,212,.3);}
+
+/* ── SECTIONS ── */
+.sec{padding:100px 0;}
+.sec+.sec{padding-top:0;}
+
+/* ─────────────────────────
+   HERO
+───────────────────────── */
+#hero{padding:80px 0 0;background:var(--bg);}
+.hero-layout{
+  display:grid;grid-template-columns:1fr 480px;
+  gap:48px;align-items:end;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:13px;font-weight:600;letter-spacing:.06em;
+  color:var(--p);background:rgba(109,63,216,.08);
+  border:1px solid rgba(109,63,216,.18);
+  padding:7px 15px;border-radius:100px;margin-bottom:28px;
+}
+.hero-dot{width:7px;height:7px;border-radius:50%;background:var(--p);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hero-title{font-size:76px;font-weight:800;line-height:.93;letter-spacing:-.045em;color:var(--ink);margin-bottom:20px;}
+.hero-title .g{background:var(--pg);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero-sub{font-size:17px;line-height:1.7;color:var(--sub);max-width:480px;margin-bottom:36px;}
+.hero-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:40px;}
+.hp{font-size:13px;font-weight:500;padding:7px 16px;border-radius:100px;border:1px solid var(--sep);color:var(--sub);background:var(--w);}
+.hp.on{color:var(--p);background:rgba(109,63,216,.07);border-color:rgba(109,63,216,.2);}
+.hero-stats{
+  display:flex;gap:0;border:1px solid var(--sep);
+  border-radius:16px;overflow:hidden;background:var(--w);
+}
+.hs{flex:1;padding:18px 22px;border-right:1px solid var(--sep);}
+.hs:last-child{border-right:none;}
+.hs-n{font-size:26px;font-weight:800;letter-spacing:-.03em;color:var(--ink);}
+.hs-l{font-size:13px;color:var(--sub);margin-top:2px;}
+
+/* ─────────────────────────
+   PHONE MOCKUP
+───────────────────────── */
+.phone-stage{
+  display:flex;align-items:flex-end;justify-content:center;gap:14px;
+  padding-bottom:0;
+}
+.ph{
+  background:#F2F2F7;border-radius:50px;
+  border:1.5px solid rgba(0,0,0,.09);
+  overflow:hidden;position:relative;flex-shrink:0;
+  box-shadow:0 0 0 .5px rgba(0,0,0,.05),0 20px 60px rgba(0,0,0,.18),0 4px 12px rgba(0,0,0,.08);
+}
+.ph.lg{width:246px;height:520px;}
+.ph.md{width:200px;height:424px;border-radius:42px;}
+.di{position:absolute;top:11px;left:50%;transform:translateX(-50%);background:#18181B;border-radius:100px;z-index:9;}
+.ph.lg .di{width:106px;height:30px;}
+.ph.md .di{width:86px;height:24px;}
+.ph-screen{width:100%;height:100%;display:flex;flex-direction:column;}
+.ph-sb{display:flex;justify-content:space-between;align-items:center;padding:16px 20px 0;font-size:12px;font-weight:600;color:var(--ink);}
+.ph.md .ph-sb{padding:12px 16px 0;font-size:11px;}
+.ph-skip{padding:10px 20px 0;font-size:15px;color:var(--sub);}
+.ph.md .ph-skip{padding:8px 16px 0;font-size:13px;}
+
+/* Mic area */
+.ph-mic-wrap{display:flex;align-items:center;justify-content:center;padding:16px 0;}
+.ph-rings{width:154px;height:154px;border-radius:50%;background:radial-gradient(circle,rgba(0,0,0,.04) 0%,transparent 70%);display:flex;align-items:center;justify-content:center;}
+.ph.md .ph-rings{width:120px;height:120px;}
+.ph-mic-icon{width:84px;height:84px;border-radius:26px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 16px rgba(0,0,0,.1);}
+.ph.md .ph-mic-icon{width:66px;height:66px;border-radius:20px;}
+.ph-mic-icon svg{width:40px;height:40px;}
+.ph.md .ph-mic-icon svg{width:32px;height:32px;}
+
+/* Effect pills */
+.ph-fx{padding:0 14px;display:flex;flex-direction:column;gap:8px;}
+.ph.md .ph-fx{padding:0 10px;gap:6px;}
+.ph-fx-row{display:flex;gap:7px;}
+.ph.md .ph-fx-row{gap:5px;}
+.fxp{display:flex;align-items:center;gap:6px;padding:10px 14px;border-radius:100px;font-size:14px;font-weight:700;white-space:nowrap;}
+.ph.md .fxp{font-size:11px;padding:7px 11px;gap:5px;}
+.fxp.reverb{background:linear-gradient(135deg,#FBBF24,#F97316);}
+.fxp.deep{background:linear-gradient(135deg,#7C3AED,#6D28D9);color:#fff;}
+.fxp.tel1{background:linear-gradient(135deg,#FB923C,#EF4444);}
+.fxp.chipmunk{background:linear-gradient(135deg,#FB7185,#F97316);}
+.fxp.tel2{background:linear-gradient(135deg,#34D399,#0EA5E9);}
+.fxp.echo{background:linear-gradient(135deg,#60A5FA,#7C3AED);color:#fff;}
+
+/* Dots */
+.ph-dots{display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 0 8px;}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--sep);}
+.dot.on{width:20px;border-radius:100px;background:linear-gradient(90deg,#FB923C,#EF4444);}
+.ph.md .dot{width:5px;height:5px;}
+.ph.md .dot.on{width:14px;}
+
+/* Onboard text */
+.ph-ob{padding:0 20px;text-align:center;}
+.ph.md .ph-ob{padding:0 14px;}
+.ph-ob-t{font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--ink);margin-bottom:6px;}
+.ph.md .ph-ob-t{font-size:17px;margin-bottom:4px;}
+.ph-ob-d{font-size:13px;color:var(--sub);line-height:1.5;}
+.ph.md .ph-ob-d{font-size:11px;}
+
+/* Continue btn */
+.ph-cta{margin:14px 18px 0;background:var(--pg);border-radius:100px;padding:15px;text-align:center;font-size:16px;font-weight:700;color:#fff;box-shadow:0 4px 16px rgba(94,54,212,.35);}
+.ph.md .ph-cta{margin:10px 14px 0;padding:12px;font-size:13px;}
+.ph-bar{display:flex;justify-content:center;padding:10px 0 6px;}
+.ph-bar div{width:110px;height:4px;background:var(--ink);border-radius:100px;opacity:.18;}
+.ph.md .ph-bar div{width:86px;height:3px;}
+
+/* ─────────────────────────
+   BENTO PROBLEM SECTION
+───────────────────────── */
+.bento{display:grid;gap:16px;}
+.bento-row1{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+.bento-row2{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;}
+.bento-row3{display:grid;grid-template-columns:1fr 1.4fr;gap:16px;}
+
+.pain-num{font-size:64px;font-weight:800;letter-spacing:-.05em;line-height:1;margin-bottom:10px;}
+.pain-num.r{color:#EF4444;}
+.pain-num.a{color:#F59E0B;}
+.pain-num.p{color:var(--p);}
+.pain-title{font-size:20px;font-weight:700;color:var(--ink);margin-bottom:8px;letter-spacing:-.01em;}
+.pain-body{font-size:15px;line-height:1.65;color:var(--sub);}
+.pain-top{height:3px;border-radius:var(--r) var(--r) 0 0;margin:-36px -36px 28px;}
+.pain-top.r{background:#EF4444;}
+.pain-top.a{background:#F59E0B;}
+.pain-top.p{background:var(--p);}
+
+/* HMW card */
+.hmw-title{font-size:26px;font-weight:700;color:#fff;line-height:1.35;letter-spacing:-.02em;}
+.hmw-pre{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:12px;}
+
+/* Flow */
+.flow-card{background:var(--w);border:1px solid var(--sep);border-radius:var(--r);padding:32px;display:flex;align-items:center;gap:0;}
+.fn{flex:1;text-align:center;padding:0 12px;}
+.fn-ico{font-size:28px;margin-bottom:10px;}
+.fn-t{font-size:17px;font-weight:700;color:var(--ink);margin-bottom:5px;}
+.fn-t.red{color:#EF4444;}
+.fn-b{font-size:15px;color:var(--sub);line-height:1.5;}
+.fn-arr{font-size:20px;color:var(--sep);flex-shrink:0;}
+.fn-arr.bad{color:rgba(239,68,68,.3);}
+
+/* ─────────────────────────
+   RESEARCH BENTO
+───────────────────────── */
+.persona-card{background:var(--w);border:1px solid var(--sep);border-radius:var(--r);padding:28px;}
+.p-ava{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:14px;}
+.p-ava.a{background:rgba(109,63,216,.1);}
+.p-ava.b{background:rgba(245,158,11,.1);}
+.p-ava.c{background:rgba(34,197,94,.1);}
+.p-name{font-size:18px;font-weight:700;color:var(--ink);margin-bottom:1px;}
+.p-role{font-size:13px;color:var(--p);font-weight:600;margin-bottom:12px;}
+.p-quote{font-size:15px;line-height:1.6;color:var(--ink);border-left:2px solid var(--sep);padding-left:12px;margin-bottom:12px;}
+.p-need{font-size:15px;color:var(--sub);display:flex;gap:8px;margin-bottom:5px;}
+.p-need::before{content:'→';color:var(--p);font-weight:700;flex-shrink:0;}
+
+/* Insight cells */
+.ins-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--sep);border-radius:var(--r);overflow:hidden;}
+.ins{background:var(--w);padding:28px 24px;}
+.ins-n{font-size:48px;font-weight:800;letter-spacing:-.04em;color:var(--ink);line-height:1;}
+.ins-n.p{color:var(--p);}
+.ins-t{font-size:15px;color:var(--sub);line-height:1.5;margin-top:8px;}
+
+/* ─────────────────────────
+   JOURNEY MAP
+───────────────────────── */
+.emo-bar-row{
+  display:flex;align-items:flex-end;
+  background:var(--w);border:1px solid var(--sep);
+  border-radius:var(--r) var(--r) 0 0;
+  padding:24px 28px 0;gap:0;height:100px;position:relative;overflow:hidden;
+}
+.emo-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;position:relative;}
+.emo-b{width:5px;border-radius:3px 3px 0 0;}
+.emo-dot{width:11px;height:11px;border-radius:50%;position:absolute;bottom:0;}
+.emo-hi .emo-b{height:70px;background:var(--p);}  .emo-hi .emo-dot{background:var(--p);}
+.emo-mh .emo-b{height:52px;background:var(--p);opacity:.7;} .emo-mh .emo-dot{background:var(--p);}
+.emo-lo .emo-b{height:18px;background:#EF4444;} .emo-lo .emo-dot{background:#EF4444;}
+.emo-mi .emo-b{height:34px;background:#F59E0B;} .emo-mi .emo-dot{background:#F59E0B;}
+.emo-ml .emo-b{height:26px;background:#F59E0B;opacity:.8;} .emo-ml .emo-dot{background:#F59E0B;}
+.emo-ri .emo-b{height:48px;background:var(--p);opacity:.85;} .emo-ri .emo-dot{background:var(--p);}
+
+.jt{border:1px solid var(--sep);border-top:none;border-radius:0 0 var(--r) var(--r);overflow:hidden;}
+.jh,.jr{display:grid;grid-template-columns:130px 1fr 1fr 90px 150px;}
+.jh{background:var(--bg);}
+.jr{border-top:1px solid var(--sep);}
+.jr:hover{background:rgba(109,63,216,.02);}
+.jc{padding:13px 16px;font-size:15px;color:var(--sub);border-right:1px solid var(--sep);line-height:1.5;}
+.jc:last-child{border-right:none;}
+.jh .jc{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;}
+.js{font-size:15px;font-weight:600;color:var(--ink);}
+.je-hi{color:var(--p);font-weight:700;font-size:15px;}
+.je-mi{color:#F59E0B;font-weight:700;font-size:15px;}
+.je-lo{color:#EF4444;font-weight:700;font-size:15px;}
+.opp{font-size:13px;font-weight:600;padding:3px 10px;border-radius:100px;background:rgba(109,63,216,.08);color:var(--p);}
+
+/* ─────────────────────────
+   SOLUTIONS
+───────────────────────── */
+.sol-item{
+  display:grid;grid-template-columns:56px 1fr 320px;
+  gap:44px;align-items:center;
+  padding:60px 0;border-bottom:1px solid var(--sep);
+}
+.sol-item:last-child{border-bottom:none;}
+.sol-item.rev{grid-template-columns:56px 320px 1fr;}
+.sol-n{font-size:64px;font-weight:800;letter-spacing:-.05em;color:var(--sep);line-height:1;}
+.sol-tag{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 13px;border-radius:100px;background:rgba(109,63,216,.08);color:var(--p);display:inline-block;margin-bottom:14px;}
+.sol-h{font-size:26px;font-weight:700;letter-spacing:-.02em;color:var(--ink);margin-bottom:12px;line-height:1.25;}
+.sol-b{font-size:16px;line-height:1.75;color:var(--sub);margin-bottom:22px;}
+.ba-row{display:flex;gap:10px;}
+.ba{flex:1;padding:14px 16px;border-radius:13px;font-size:15px;line-height:1.5;}
+.ba strong{display:block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px;opacity:.6;}
+.ba.bef{background:rgba(239,68,68,.06);color:#991B1B;}
+.ba.aft{background:rgba(109,63,216,.07);color:#4C1D95;}
+.sol-ph{display:flex;justify-content:center;}
+
+/* Sol mini phone */
+.sph{
+  background:#F2F2F7;border-radius:40px;
+  border:1.5px solid rgba(0,0,0,.09);
+  overflow:hidden;position:relative;
+  width:220px;height:430px;
+  box-shadow:0 12px 44px rgba(0,0,0,.14),0 2px 8px rgba(0,0,0,.07);
+}
+.sdi{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:88px;height:24px;background:#18181B;border-radius:100px;z-index:5;}
+.sscr{width:100%;height:100%;display:flex;flex-direction:column;}
+.ssb{padding:13px 18px 0;font-size:11px;font-weight:600;color:var(--ink);display:flex;justify-content:space-between;}
+
+/* ─────────────────────────
+   DECISIONS — visual approach
+───────────────────────── */
+.dec-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;}
+.dec-card{background:var(--w);border:1px solid var(--sep);border-radius:var(--r);padding:32px;}
+.dec-n{font-size:48px;font-weight:800;letter-spacing:-.04em;color:var(--sep);line-height:1;margin-bottom:14px;}
+.dec-q{font-size:19px;font-weight:700;color:var(--ink);margin-bottom:10px;letter-spacing:-.01em;line-height:1.3;}
+.dec-tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p);margin-bottom:10px;}
+.dec-tag::before{content:'✓';}
+.dec-a{font-size:15px;color:var(--sub);line-height:1.7;}
+
+/* ─────────────────────────
+   OUTCOMES
+───────────────────────── */
+.metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--sep);border-radius:var(--r);overflow:hidden;}
+.metric{background:var(--w);padding:36px 28px;}
+.metric-n{font-size:60px;font-weight:800;letter-spacing:-.05em;line-height:1;}
+.metric-n.p{color:var(--p);}
+.metric-n.d{color:var(--ink);}
+.metric-l{font-size:17px;font-weight:600;color:var(--ink);margin:12px 0 6px;}
+.metric-d{font-size:15px;color:var(--sub);line-height:1.55;}
+
+.lrn-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.lrn{background:var(--w);border:1px solid var(--sep);border-radius:var(--r);padding:28px;display:flex;gap:18px;}
+.lrn-n{font-size:36px;font-weight:800;color:var(--sep);flex-shrink:0;line-height:1;}
+.lrn-h{font-size:17px;font-weight:700;color:var(--ink);margin-bottom:6px;letter-spacing:-.01em;}
+.lrn-b{font-size:15px;color:var(--sub);line-height:1.65;}
+
+/* Closing */
+.closing{border-radius:var(--r);overflow:hidden;position:relative;}
+.closing-inner{background:var(--pg);padding:56px 52px;position:relative;z-index:1;}
+.closing-inner::before{content:'';position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.05);top:-80px;right:-60px;pointer-events:none;}
+.closing-q{font-size:34px;font-weight:700;color:#fff;line-height:1.3;letter-spacing:-.02em;max-width:600px;margin-bottom:20px;}
+.closing-q em{font-style:italic;opacity:.65;}
+.closing-b{font-size:16px;color:rgba(255,255,255,.6);line-height:1.75;max-width:560px;}
+.ctags{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px;}
+.ctag{font-size:13px;font-weight:500;padding:7px 16px;border-radius:100px;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.6);}
+
+/* ─────────────────────────
+   FOOTER
+───────────────────────── */
+footer{background:var(--ink);padding:36px 0;border-top:1px solid rgba(255,255,255,.06);}
+.fi{max-width:1180px;margin:0 auto;padding:0 52px;display:flex;align-items:center;justify-content:space-between;}
+.fl{display:flex;align-items:center;gap:10px;}
+.flm{width:28px;height:28px;border-radius:8px;background:var(--pg);display:flex;align-items:center;justify-content:center;}
+.flm svg{width:16px;height:16px;}
+.fln{font-size:16px;font-weight:700;color:#fff;}
+.fm{font-size:15px;color:rgba(255,255,255,.35);text-align:center;}
+.fm strong{display:block;color:rgba(255,255,255,.65);font-size:16px;margin-bottom:2px;}
+.fr{font-size:13px;color:rgba(255,255,255,.25);text-align:right;}
+
+/* ─────────────────────────
+   REVEAL
+───────────────────────── */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease;}
+.rv.in{opacity:1;transform:none;}
+.rv.d1{transition-delay:.08s;}
+.rv.d2{transition-delay:.16s;}
+.rv.d3{transition-delay:.24s;}
+
+/* ─────────────────────────
+   SECTION HEADER PATTERN
+───────────────────────── */
+.sh{margin-bottom:48px;}
+.sh-label{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--p);margin-bottom:10px;}
+.sh-title{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1.05;color:var(--ink);}
+.sh-title .g{background:var(--pg);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.sh-sub{font-size:17px;color:var(--sub);line-height:1.65;max-width:540px;margin-top:12px;}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round">
+        <rect x="9" y="2" width="6" height="12" rx="3"/>
+        <path d="M5 10a7 7 0 0014 0M12 22v-5M8 22h8"/>
+      </svg>
+    </div>
+    <span class="logo-name">AirMic</span>
+  </a>
+  <div class="nav-r">
+    <a href="#problem"  class="nl">Problem</a>
+    <a href="#research" class="nl">Research</a>
+    <a href="#solution" class="nl">Solution</a>
+    <a href="#outcomes" class="nl">Outcomes</a>
+    <a href="https://behance.net/niloy_kumar" target="_blank" class="ncta">Behance ↗</a>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════
+     HERO
+══════════════════════════════ -->
+<section id="hero">
+  <div class="w">
+    <div class="hero-layout rv">
+      <div>
+        <div class="hero-eyebrow">
+          <div class="hero-dot"></div>
+          UX Case Study · iOS · 2025
+        </div>
+        <h1 class="hero-title">
+          Live Mic<br>&amp; <span class="g">Voice FX</span><br>App
+        </h1>
+        <p class="hero-sub">Designing a wireless mic experience for iOS — from complicated setup to one-tap live audio with real-time effects.</p>
+        <div class="hero-pills">
+          <span class="hp on">UX Research</span>
+          <span class="hp on">Interaction Design</span>
+          <span class="hp">iOS · Audio</span>
+          <span class="hp">Figma</span>
+        </div>
+        <div class="hero-stats">
+          <div class="hs"><div class="hs-n">iOS</div><div class="hs-l">Platform</div></div>
+          <div class="hs"><div class="hs-n">8 wks</div><div class="hs-l">Timeline</div></div>
+          <div class="hs"><div class="hs-n">Solo</div><div class="hs-l">Role</div></div>
+          <div class="hs"><div class="hs-n">8+</div><div class="hs-l">Voice FX</div></div>
+        </div>
+      </div>
+
+      <!-- Phone cluster: exact onboarding screen reproduction -->
+      <div class="phone-stage">
+        <!-- Ghost left -->
+        <div class="ph md" style="transform:rotate(-7deg) translateY(28px);opacity:.45;">
+          <div class="di"></div>
+          <div class="ph-screen">
+            <div class="ph-sb"><span>19:27</span><span>▲▲ ▐▌</span></div>
+            <div class="ph-skip" style="font-size:13px;">Skip</div>
+            <div class="ph-mic-wrap">
+              <div class="ph-rings" style="width:118px;height:118px;">
+                <div class="ph-mic-icon" style="width:64px;height:64px;border-radius:20px;">
+                  <svg viewBox="0 0 48 48" fill="none" stroke="#18181B" stroke-width="2.5" stroke-linecap="round" width="30" height="30">
+                    <rect x="18" y="4" width="12" height="24" rx="6"/><path d="M8 20c0 8.837 7.163 16 16 16s16-7.163 16-16"/>
+                    <line x1="24" y1="40" x2="24" y2="48"/><line x1="16" y1="48" x2="32" y2="48"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div class="ph-fx" style="padding:0 10px;gap:6px;">
+              <div class="ph-fx-row"><div class="fxp reverb" style="font-size:10px;padding:7px 10px;">≈≈ Reverb</div><div class="fxp deep" style="font-size:10px;padding:7px 10px;">⊗ Deep</div></div>
+              <div class="ph-fx-row"><div class="fxp chipmunk" style="font-size:10px;padding:7px 10px;">🐿 Chipmunk</div></div>
+            </div>
+            <div class="ph-dots" style="padding:8px 0;"><div class="dot"></div><div class="dot"></div><div class="dot on" style="width:14px;"></div><div class="dot"></div></div>
+            <div class="ph-ob"><div class="ph-ob-t" style="font-size:16px;">Voice Effects</div></div>
+            <div class="ph-cta" style="margin:10px 14px 0;padding:11px;font-size:13px;">Continue</div>
+            <div class="ph-bar"><div style="width:80px;height:3px;background:#18181B;border-radius:100px;opacity:.18;"></div></div>
+          </div>
+        </div>
+
+        <!-- Hero phone -->
+        <div class="ph lg" style="z-index:2;box-shadow:0 0 0 .5px rgba(0,0,0,.06),0 24px 72px rgba(0,0,0,.22),0 0 48px rgba(123,82,232,.12);">
+          <div class="di"></div>
+          <div class="ph-screen">
+            <div class="ph-sb"><span>19:27</span><span>▲▲▲ ▲ ▐▌</span></div>
+            <div class="ph-skip">Skip</div>
+            <div class="ph-mic-wrap">
+              <div class="ph-rings">
+                <div class="ph-mic-icon">
+                  <svg viewBox="0 0 48 48" fill="none" stroke="#18181B" stroke-width="2.5" stroke-linecap="round" width="40" height="40">
+                    <rect x="18" y="4" width="12" height="24" rx="6"/>
+                    <path d="M8 20c0 8.837 7.163 16 16 16s16-7.163 16-16"/>
+                    <line x1="24" y1="40" x2="24" y2="48"/>
+                    <line x1="16" y1="48" x2="32" y2="48"/>
+                    <path d="M9 22c-.5 1-.8 2-.8 3" opacity=".35"/>
+                    <path d="M39 22c.5 1 .8 2 .8 3" opacity=".35"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div class="ph-fx">
+              <div class="ph-fx-row">
+                <div class="fxp reverb">≈≈ Reverb</div>
+                <div class="fxp deep">⊗ Deep</div>
+                <div class="fxp tel1">📞 Telephone</div>
+              </div>
+              <div class="ph-fx-row">
+                <div class="fxp chipmunk">🐿 Chipmunk</div>
+                <div class="fxp tel2">📞 Telephone</div>
+                <div class="fxp echo">((·)) Echo</div>
+              </div>
+            </div>
+            <div class="ph-dots">
+              <div class="dot"></div><div class="dot"></div><div class="dot on"></div><div class="dot"></div>
+            </div>
+            <div class="ph-ob">
+              <div class="ph-ob-t">Voice Effects</div>
+              <div class="ph-ob-d">Add creativity and fun with effects like Robot, Chipmunk, Echo, and more.</div>
+            </div>
+            <div class="ph-cta">Continue</div>
+            <div class="ph-bar"><div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overview strip -->
+  <div style="margin-top:72px;background:var(--w);border-top:1px solid var(--sep);">
+    <div class="w" style="display:grid;grid-template-columns:2fr 1px 1fr 1px 1fr 1px 1fr;">
+      <div style="padding:36px 0 36px;">
+        <div style="font-size:17px;font-weight:500;color:var(--ink);line-height:1.6;max-width:380px;">Turning smartphones into wireless microphones — <span style="color:var(--p);font-weight:600;">for everyone, not just audio engineers.</span></div>
+      </div>
+      <div style="background:var(--sep);"></div>
+      <div style="padding:36px 32px;">
+        <div style="font-size:44px;font-weight:800;letter-spacing:-.04em;color:var(--ink);line-height:1;">68%</div>
+        <div style="font-size:15px;color:var(--sub);margin-top:6px;">Bluetooth abandonment</div>
+      </div>
+      <div style="background:var(--sep);"></div>
+      <div style="padding:36px 32px;">
+        <div style="font-size:44px;font-weight:800;letter-spacing:-.04em;color:var(--ink);line-height:1;">4.2m</div>
+        <div style="font-size:15px;color:var(--sub);margin-top:6px;">Avg time-to-live</div>
+      </div>
+      <div style="background:var(--sep);"></div>
+      <div style="padding:36px 32px;">
+        <div style="font-size:44px;font-weight:800;letter-spacing:-.04em;color:var(--ink);line-height:1;">4.8★</div>
+        <div style="font-size:15px;color:var(--sub);margin-top:6px;">Usability score</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     PROBLEM
+══════════════════════════════ -->
+<section id="problem" class="sec" style="background:var(--w);">
+  <div class="w">
+    <div class="sh rv">
+      <div class="sh-label">01 — Problem</div>
+      <div class="sh-title">Audio tools were built for <span class="g">experts only.</span></div>
+      <div class="sh-sub">Casual users hit a wall of complexity every time they tried to use their phone as a mic.</div>
+    </div>
+
+    <!-- Bento row 1: 3 pain cards -->
+    <div class="g3 rv d1">
+      <div class="card">
+        <div class="pain-top r"></div>
+        <div class="pain-num r">68%</div>
+        <div class="pain-title">Complicated Setup</div>
+        <div class="pain-body">Bluetooth pairing sent users to iOS Settings with zero guidance. Most never went live once.</div>
+      </div>
+      <div class="card">
+        <div class="pain-top a"></div>
+        <div class="pain-num a">4.2m</div>
+        <div class="pain-title">Slow Time-to-Live</div>
+        <div class="pain-body">Volume, reverb, EQ buried 3–4 levels deep — unreachable while actively speaking.</div>
+      </div>
+      <div class="card">
+        <div class="pain-top p"></div>
+        <div class="pain-num p">0</div>
+        <div class="pain-title">No Creative Tools</div>
+        <div class="pain-body">Zero voice effects across all top 5 competitors. No reason to return after first use.</div>
+      </div>
+    </div>
+
+    <!-- Row 2: flow + HMW -->
+    <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-top:16px;" class="rv d2">
+      <div class="flow-card">
+        <div class="fn"><div class="fn-ico">📱</div><div class="fn-t">Download</div><div class="fn-b">Excited, expects one-tap mic</div></div>
+        <div class="fn-arr">→</div>
+        <div class="fn"><div class="fn-ico">🔵</div><div class="fn-t red">Pairing Fails</div><div class="fn-b">Sent to Settings. 68% leave.</div></div>
+        <div class="fn-arr bad">→</div>
+        <div class="fn"><div class="fn-ico">🚪</div><div class="fn-t red">Abandons</div><div class="fn-b">Blames self. Never goes live.</div></div>
+      </div>
+      <div class="card grad">
+        <div class="hmw-pre">How Might We</div>
+        <div class="hmw-title">Design a mic that feels as natural as pressing a physical button?</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     RESEARCH
+══════════════════════════════ -->
+<section id="research" class="sec" style="background:var(--bg);">
+  <div class="w">
+    <div class="sh rv">
+      <div class="sh-label">02 — Research</div>
+      <div class="sh-title">Three users. One <span class="g">frustration.</span></div>
+    </div>
+
+    <div class="g3 rv d1">
+      <div class="persona-card">
+        <div class="p-ava a">🎙️</div>
+        <div class="p-name">Marcus, 26</div>
+        <div class="p-role">Twitch Streamer</div>
+        <div class="p-quote">"Why does setting up a mic feel like configuring a server?"</div>
+        <div class="p-need">One-tap activation with instant feedback</div>
+        <div class="p-need">Effects mid-stream, no interruption</div>
+      </div>
+      <div class="persona-card">
+        <div class="p-ava b">👩‍🏫</div>
+        <div class="p-name">Sofia, 34</div>
+        <div class="p-role">Classroom Teacher</div>
+        <div class="p-quote">"Three apps. All three sent me to Settings. I gave up every time."</div>
+        <div class="p-need">Bulletproof connection, first time</div>
+        <div class="p-need">Volume adjustable while talking</div>
+      </div>
+      <div class="persona-card">
+        <div class="p-ava c">🎤</div>
+        <div class="p-name">Jake, 21</div>
+        <div class="p-role">Karaoke Host</div>
+        <div class="p-quote">"Effects are the whole point — why are they buried?"</div>
+        <div class="p-need">Effects as primary UI, not a sub-menu</div>
+        <div class="p-need">Shareable recordings with effects</div>
+      </div>
+    </div>
+
+    <div class="ins-grid rv d2" style="margin-top:16px;">
+      <div class="ins"><div class="ins-n p">78%</div><div class="ins-t">blamed themselves — not the app — when setup failed</div></div>
+      <div class="ins"><div class="ins-n">91%</div><div class="ins-t">wanted effects but couldn't find them in the UI</div></div>
+      <div class="ins"><div class="ins-n p">3</div><div class="ins-t">taps max — acceptable depth for any live control</div></div>
+      <div class="ins"><div class="ins-n">100%</div><div class="ins-t">ranked reliable connection above every other feature</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     JOURNEY MAP
+══════════════════════════════ -->
+<section id="journey" class="sec" style="background:var(--w);">
+  <div class="w rv">
+    <div class="sh">
+      <div class="sh-label">03 — User Journey</div>
+      <div class="sh-title">The emotional <span class="g">arc.</span></div>
+      <div class="sh-sub">Mapping Marcus through a competitor app. The cliff between Onboarding and Pairing was the biggest design opportunity.</div>
+    </div>
+
+    <!-- Emotion bars visual -->
+    <div class="emo-bar-row">
+      <svg style="position:absolute;bottom:0;left:0;width:100%;height:100%;pointer-events:none;" viewBox="0 0 1080 76" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="eg" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#7B52E8" stop-opacity=".2"/>
+            <stop offset="35%" stop-color="#EF4444" stop-opacity=".2"/>
+            <stop offset="60%" stop-color="#F59E0B" stop-opacity=".15"/>
+            <stop offset="100%" stop-color="#7B52E8" stop-opacity=".2"/>
+          </linearGradient>
+        </defs>
+        <path d="M0,16 C100,12 160,12 200,34 C255,58 280,64 360,65 C430,65 470,52 540,46 C620,40 680,24 900,26 C1000,27 1040,20 1080,16 L1080,76 L0,76 Z" fill="url(#eg)"/>
+        <path d="M0,16 C100,12 160,12 200,34 C255,58 280,64 360,65 C430,65 470,52 540,46 C620,40 680,24 900,26 C1000,27 1040,20 1080,16" fill="none" stroke="#7B52E8" stroke-width="1.5" stroke-opacity=".3" stroke-linecap="round"/>
+      </svg>
+      <div class="emo-col emo-hi"><div class="emo-b"></div><div class="emo-dot"></div></div>
+      <div class="emo-col emo-mh"><div class="emo-b"></div><div class="emo-dot"></div></div>
+      <div class="emo-col emo-lo"><div class="emo-b"></div><div class="emo-dot"></div></div>
+      <div class="emo-col emo-mi"><div class="emo-b"></div><div class="emo-dot"></div></div>
+      <div class="emo-col emo-ml"><div class="emo-b"></div><div class="emo-dot"></div></div>
+      <div class="emo-col emo-ri"><div class="emo-b"></div><div class="emo-dot"></div></div>
+    </div>
+    <div class="jt">
+      <div class="jh">
+        <div class="jc">Stage</div><div class="jc">Action</div><div class="jc">Thought</div><div class="jc">Emotion</div><div class="jc">Opportunity</div>
+      </div>
+      <div class="jr"><div class="jc"><span class="js">Discovery</span></div><div class="jc">Finds app in App Store</div><div class="jc">"This is exactly what I need"</div><div class="jc"><span class="je-hi">😊 Excited</span></div><div class="jc"><span class="opp">Strong first impression</span></div></div>
+      <div class="jr"><div class="jc"><span class="js">Onboarding</span></div><div class="jc">Opens app, sees permission</div><div class="jc">"Mic permission makes sense"</div><div class="jc"><span class="je-hi">🙂 Confident</span></div><div class="jc"><span class="opp">Guided permissions</span></div></div>
+      <div class="jr"><div class="jc"><span class="js">Pairing</span></div><div class="jc">Tries to connect AirPods</div><div class="jc">"Why is it sending me to Settings?"</div><div class="jc"><span class="je-lo">😤 Frustrated</span></div><div class="jc"><span class="opp">In-app pairing wizard</span></div></div>
+      <div class="jr"><div class="jc"><span class="js">First Use</span></div><div class="jc">Goes live after 4+ min</div><div class="jc">"Works, but where's the volume?"</div><div class="jc"><span class="je-mi">😐 Neutral</span></div><div class="jc"><span class="opp">Persistent controls</span></div></div>
+      <div class="jr"><div class="jc"><span class="js">Exploration</span></div><div class="jc">Looks for effects</div><div class="jc">"Are there even effects here?"</div><div class="jc"><span class="je-lo">😞 Disappointed</span></div><div class="jc"><span class="opp">Effects as primary UI</span></div></div>
+      <div class="jr"><div class="jc"><span class="js">Return</span></div><div class="jc">Opens app on day 2</div><div class="jc">"It remembered my device!"</div><div class="jc"><span class="je-hi">😊 Relieved</span></div><div class="jc"><span class="opp">Smart device memory</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     SOLUTIONS
+══════════════════════════════ -->
+<section id="solution" class="sec" style="background:var(--bg);">
+  <div class="w">
+    <div class="sh rv">
+      <div class="sh-label">04 — Design Solutions</div>
+      <div class="sh-title">Four decisions. Every screen <span class="g">answered to them.</span></div>
+    </div>
+
+    <!-- Sol 1 -->
+    <div class="sol-item rv">
+      <div class="sol-n">01</div>
+      <div>
+        <div class="sol-tag">Onboarding</div>
+        <div class="sol-h">Zero-friction pairing</div>
+        <div class="sol-b">3-step in-app Bluetooth wizard with smart device memory. One tap to reconnect on every return.</div>
+        <div class="ba-row">
+          <div class="ba bef"><strong>Before</strong>Sent to iOS Settings, no return path</div>
+          <div class="ba aft"><strong>After</strong>Paired in under 30 seconds, in-app</div>
+        </div>
+      </div>
+      <div class="sol-ph">
+        <div class="sph" style="box-shadow:0 12px 48px rgba(123,82,232,.18);">
+          <div class="sdi"></div>
+          <div class="sscr">
+            <div class="ssb"><span>9:41</span><span>▲▲▲</span></div>
+            <div style="flex:1;display:flex;flex-direction:column;padding:14px 16px 0;">
+              <div style="width:46px;height:46px;border-radius:14px;background:var(--pg);display:flex;align-items:center;justify-content:center;margin-bottom:13px;box-shadow:0 6px 18px rgba(94,54,212,.3);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" width="24" height="24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0014 0M12 22v-5M8 22h8"/></svg>
+              </div>
+              <div style="font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--ink);margin-bottom:3px;">Set up AirMic</div>
+              <div style="font-size:12px;color:var(--sub);margin-bottom:16px;">3 steps to go live</div>
+              <div style="display:flex;flex-direction:column;gap:8px;flex:1;">
+                <div style="display:flex;align-items:center;gap:10px;background:rgba(109,63,216,.07);border-radius:12px;padding:11px 13px;border:1px solid rgba(109,63,216,.14);">
+                  <div style="width:24px;height:24px;border-radius:50%;background:var(--pg);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0;">✓</div>
+                  <div><div style="font-size:14px;font-weight:600;color:var(--ink);">Microphone</div><div style="font-size:11px;color:var(--p);">Allowed</div></div>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:12px;padding:11px 13px;border:1px solid var(--sep);">
+                  <div style="width:24px;height:24px;border-radius:50%;background:var(--pg);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0;">2</div>
+                  <div><div style="font-size:14px;font-weight:600;color:var(--ink);">Bluetooth</div><div style="font-size:11px;color:var(--sub);">Connect speakers</div></div>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:12px;padding:11px 13px;border:1px solid var(--sep);">
+                  <div style="width:24px;height:24px;border-radius:50%;background:var(--sep);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--sub);flex-shrink:0;">3</div>
+                  <div style="font-size:14px;font-weight:600;color:var(--sub);">Go live</div>
+                </div>
+              </div>
+              <div style="background:var(--pg);color:#fff;font-size:15px;font-weight:700;text-align:center;padding:13px;border-radius:100px;margin:14px 0 0;box-shadow:0 4px 14px rgba(94,54,212,.3);">Connect Bluetooth →</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sol 2 -->
+    <div class="sol-item rev rv d1">
+      <div class="sol-n">02</div>
+      <div class="sol-ph">
+        <div class="sph" style="box-shadow:0 12px 48px rgba(123,82,232,.18);">
+          <div class="sdi"></div>
+          <div class="sscr" style="background:#F2F2F7;">
+            <div class="ssb"><span>9:41</span><span>▲▲▲</span></div>
+            <div style="font-size:12px;color:var(--sub);padding:8px 16px 0;">Skip</div>
+            <div style="display:flex;align-items:center;justify-content:center;padding:14px 0;">
+              <div style="width:116px;height:116px;border-radius:50%;background:radial-gradient(circle,rgba(0,0,0,.04) 0%,transparent 70%);display:flex;align-items:center;justify-content:center;">
+                <div style="width:70px;height:70px;border-radius:22px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 14px rgba(0,0,0,.1);">
+                  <svg viewBox="0 0 48 48" fill="none" stroke="#18181B" stroke-width="2.5" stroke-linecap="round" width="34" height="34"><rect x="18" y="4" width="12" height="24" rx="6"/><path d="M8 20c0 8.837 7.163 16 16 16s16-7.163 16-16"/><line x1="24" y1="40" x2="24" y2="48"/><line x1="16" y1="48" x2="32" y2="48"/></svg>
+                </div>
+              </div>
+            </div>
+            <div style="padding:0 12px;display:flex;flex-direction:column;gap:7px;">
+              <div style="display:flex;gap:7px;">
+                <div style="flex:1;display:flex;align-items:center;gap:5px;background:linear-gradient(135deg,#FBBF24,#F97316);padding:9px 12px;border-radius:100px;font-size:11px;font-weight:700;">≈≈ Reverb</div>
+                <div style="flex:1;display:flex;align-items:center;gap:5px;background:linear-gradient(135deg,#7C3AED,#6D28D9);padding:9px 12px;border-radius:100px;font-size:11px;font-weight:700;color:#fff;">⊗ Deep</div>
+              </div>
+              <div style="display:flex;gap:7px;">
+                <div style="flex:1;display:flex;align-items:center;gap:5px;background:linear-gradient(135deg,#FB7185,#F97316);padding:9px 12px;border-radius:100px;font-size:11px;font-weight:700;">🐿 Chipmunk</div>
+                <div style="flex:1;display:flex;align-items:center;gap:5px;background:linear-gradient(135deg,#34D399,#0EA5E9);padding:9px 12px;border-radius:100px;font-size:11px;font-weight:700;">📞 Tel</div>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:center;gap:5px;padding:10px 0;">
+              <div style="width:5px;height:5px;border-radius:50%;background:var(--sep);"></div>
+              <div style="width:5px;height:5px;border-radius:50%;background:var(--sep);"></div>
+              <div style="width:16px;height:5px;border-radius:100px;background:linear-gradient(90deg,#FB923C,#EF4444);"></div>
+              <div style="width:5px;height:5px;border-radius:50%;background:var(--sep);"></div>
+            </div>
+            <div style="padding:0 16px;text-align:center;">
+              <div style="font-size:18px;font-weight:800;color:var(--ink);letter-spacing:-.02em;margin-bottom:5px;">Voice Effects</div>
+              <div style="font-size:12px;color:var(--sub);line-height:1.5;">Add creativity with effects like Robot, Chipmunk, Echo.</div>
+            </div>
+            <div style="background:var(--pg);color:#fff;font-size:14px;font-weight:700;text-align:center;padding:13px;border-radius:100px;margin:12px 14px 0;box-shadow:0 4px 14px rgba(94,54,212,.3);">Continue</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="sol-tag">Voice Effects</div>
+        <div class="sol-h">Effects in onboarding — not hidden in settings</div>
+        <div class="sol-b">Users see, understand, and want the effects before they've gone live for the first time.</div>
+        <div class="ba-row">
+          <div class="ba bef"><strong>Before</strong>Effects discovered late, if at all</div>
+          <div class="ba aft"><strong>After</strong>91% found effects on day one</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sol 3 -->
+    <div class="sol-item rv d2">
+      <div class="sol-n">03</div>
+      <div>
+        <div class="sol-tag">Live View</div>
+        <div class="sol-h">Controls always visible, never buried</div>
+        <div class="sol-b">Volume, mic button, and effects are the entire screen. One tap to go live. Nothing competes for attention.</div>
+        <div class="ba-row">
+          <div class="ba bef"><strong>Before</strong>Controls 3–4 levels deep, mid-session</div>
+          <div class="ba aft"><strong>After</strong>Every control visible, one tap away</div>
+        </div>
+      </div>
+      <div class="sol-ph">
+        <div class="sph" style="box-shadow:0 12px 48px rgba(123,82,232,.18);">
+          <div class="sdi"></div>
+          <div class="sscr" style="background:#F2F2F7;">
+            <div class="ssb"><span>9:41</span><span>▲▲▲</span></div>
+            <div style="padding:10px 18px 2px;font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--ink);">Record.</div>
+            <div style="padding:2px 18px 12px;font-size:12px;color:var(--sub);">Secure. Rewind Anytime.</div>
+            <div style="padding:0 14px 12px;display:flex;gap:7px;overflow:hidden;">
+              <div style="display:flex;align-items:center;gap:5px;padding:7px 13px;border-radius:100px;background:#18181B;color:#fff;font-size:11px;font-weight:700;flex-shrink:0;">🤖 Robot</div>
+              <div style="display:flex;align-items:center;gap:5px;padding:7px 13px;border-radius:100px;background:#fff;border:1px solid var(--sep);font-size:11px;font-weight:700;flex-shrink:0;">🐿 Chipmunk</div>
+            </div>
+            <div style="flex:1;background:#fff;border-radius:18px;margin:0 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;">
+              <div style="width:108px;height:108px;position:relative;display:flex;align-items:center;justify-content:center;">
+                <div style="position:absolute;width:100%;height:100%;border-radius:50%;border:1px solid rgba(109,63,216,.12);background:rgba(109,63,216,.03);"></div>
+                <div style="position:absolute;width:80%;height:80%;border-radius:50%;border:1px solid rgba(109,63,216,.18);background:rgba(109,63,216,.05);"></div>
+                <div style="width:58px;height:58px;border-radius:50%;background:var(--pg);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(94,54,212,.4);z-index:1;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2.2" stroke-linecap="round" width="26" height="26"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0014 0M12 22v-5M8 22h8"/></svg>
+                </div>
+              </div>
+              <div style="width:100%;margin-top:14px;"><div style="font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sub);text-align:center;margin-bottom:5px;">Volume</div><div style="height:3px;background:var(--sep);border-radius:2px;overflow:hidden;margin:0 12px;"><div style="width:65%;height:100%;background:var(--p);border-radius:2px;"></div></div></div>
+              <div style="font-size:15px;font-weight:600;color:var(--ink);margin-top:12px;background:var(--bg);padding:5px 16px;border-radius:100px;">00:12</div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 16px 10px;">
+              <div style="width:44px;height:44px;border-radius:50%;background:#EF4444;display:flex;align-items:center;justify-content:center;"><div style="width:15px;height:15px;border-radius:50%;background:#fff;"></div></div>
+              <div style="width:88px;height:44px;border-radius:100px;background:#22C55E;display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" width="16" height="16"><path d="M22 12a10 10 0 11-20 0M2 12h20M12 2a15 15 0 010 20"/></svg></div>
+              <div style="width:44px;height:44px;border-radius:12px;background:var(--sep);display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 24 24" fill="none" stroke="var(--sub)" stroke-width="2" stroke-linecap="round" width="16" height="16"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg></div>
+            </div>
+            <div style="display:flex;justify-content:center;padding-bottom:8px;"><div style="width:96px;height:4px;background:#18181B;border-radius:100px;opacity:.16;"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sol 4 -->
+    <div class="sol-item rev rv d3">
+      <div class="sol-n">04</div>
+      <div class="sol-ph">
+        <div class="sph" style="box-shadow:0 12px 48px rgba(239,68,68,.15);">
+          <div class="sdi"></div>
+          <div class="sscr" style="background:#F2F2F7;">
+            <div class="ssb"><span>9:41</span><span>▲▲▲</span></div>
+            <div style="padding:10px 18px 2px;font-size:22px;font-weight:800;letter-spacing:-.02em;color:#EF4444;">● Rec</div>
+            <div style="padding:2px 18px 12px;font-size:12px;color:var(--sub);">Recording · Robot effect active</div>
+            <div style="padding:0 14px 12px;display:flex;gap:7px;">
+              <div style="display:flex;align-items:center;gap:5px;padding:7px 13px;border-radius:100px;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.2);color:#EF4444;font-size:11px;font-weight:700;flex-shrink:0;">🤖 Robot</div>
+            </div>
+            <div style="flex:1;background:#fff;border-radius:18px;margin:0 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;">
+              <div style="width:108px;height:108px;position:relative;display:flex;align-items:center;justify-content:center;">
+                <div style="position:absolute;width:100%;height:100%;border-radius:50%;border:1px solid rgba(239,68,68,.18);"></div>
+                <div style="position:absolute;width:80%;height:80%;border-radius:50%;border:1px solid rgba(239,68,68,.25);"></div>
+                <div style="width:58px;height:58px;border-radius:50%;background:linear-gradient(145deg,#F87171,#EF4444);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(239,68,68,.4);z-index:1;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2.2" stroke-linecap="round" width="26" height="26"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0014 0M12 22v-5M8 22h8"/></svg>
+                </div>
+              </div>
+              <div style="font-size:22px;font-weight:800;letter-spacing:-.03em;color:#EF4444;margin-top:14px;background:rgba(239,68,68,.06);padding:7px 22px;border-radius:100px;">02:34</div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 16px 10px;">
+              <div style="width:44px;height:44px;border-radius:50%;background:rgba(239,68,68,.1);border:2px solid #EF4444;display:flex;align-items:center;justify-content:center;"><div style="width:13px;height:13px;background:#EF4444;border-radius:3px;"></div></div>
+              <div style="width:88px;height:44px;border-radius:100px;background:#22C55E;display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" width="16" height="16"><path d="M22 12a10 10 0 11-20 0M2 12h20M12 2a15 15 0 010 20"/></svg></div>
+              <div style="width:44px;height:44px;border-radius:12px;background:var(--sep);display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 24 24" fill="none" stroke="var(--sub)" stroke-width="2" stroke-linecap="round" width="16" height="16"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg></div>
+            </div>
+            <div style="display:flex;justify-content:center;padding-bottom:8px;"><div style="width:96px;height:4px;background:#18181B;border-radius:100px;opacity:.16;"></div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="sol-tag">Recording</div>
+        <div class="sol-h">Background recording, effects baked in</div>
+        <div class="sol-b">One tap starts recording without interrupting the live session. Mic turns red. Zero friction.</div>
+        <div class="ba-row">
+          <div class="ba bef"><strong>Before</strong>Recording paused the live session</div>
+          <div class="ba aft"><strong>After</strong>Parallel — session uninterrupted</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     DESIGN DECISIONS
+══════════════════════════════ -->
+<section id="decisions" class="sec" style="background:var(--w);">
+  <div class="w rv">
+    <div class="sh">
+      <div class="sh-label">05 — Rationale</div>
+      <div class="sh-title">Why <span class="g">this,</span> not that.</div>
+    </div>
+    <div class="dec-grid">
+      <div class="dec-card rv">
+        <div class="dec-n">01</div>
+        <div class="dec-q">Why is purple the only accent?</div>
+        <div class="dec-tag">One signal, total clarity</div>
+        <div class="dec-a">One accent color = one "do something" signal. Users always know what's interactive. Clarity through constraint.</div>
+      </div>
+      <div class="dec-card rv d1">
+        <div class="dec-n">02</div>
+        <div class="dec-q">Why "Chipmunk" not "Pitch +8"?</div>
+        <div class="dec-tag">Playful over precise</div>
+        <div class="dec-a">Named effects drove 3× more engagement with advanced settings. Joy earns trust before demanding literacy.</div>
+      </div>
+      <div class="dec-card rv d2">
+        <div class="dec-n">03</div>
+        <div class="dec-q">Why show effects in onboarding?</div>
+        <div class="dec-tag">Front-load delight</div>
+        <div class="dec-a">Users who saw effects first had a reason to return. Onboarding sets expectations before the first session.</div>
+      </div>
+      <div class="dec-card rv d3">
+        <div class="dec-n">04</div>
+        <div class="dec-q">Why red / green / gray buttons?</div>
+        <div class="dec-tag">Color as language</div>
+        <div class="dec-a">Universal semantics. Users understood all 3 actions in under 3 seconds with zero instruction in testing.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     OUTCOMES
+══════════════════════════════ -->
+<section id="outcomes" class="sec" style="background:var(--bg);">
+  <div class="w rv">
+    <div class="sh">
+      <div class="sh-label">06 — Outcomes</div>
+      <div class="sh-title">Results that spoke <span class="g">louder</span> than specs.</div>
+      <div class="sh-sub">12 participants · 3 rounds of testing · Observed task completion only.</div>
+    </div>
+
+    <div class="metric-grid rv d1">
+      <div class="metric">
+        <div class="metric-n p">78%</div>
+        <div class="metric-l">Faster Onboarding</div>
+        <div class="metric-d">4.2 min → 55 sec</div>
+      </div>
+      <div class="metric">
+        <div class="metric-n d">4.8★</div>
+        <div class="metric-l">SUS Score</div>
+        <div class="metric-d">Benchmark: 68 / 100</div>
+      </div>
+      <div class="metric">
+        <div class="metric-n p">91%</div>
+        <div class="metric-l">Effect Discovery</div>
+        <div class="metric-d">vs 14% baseline</div>
+      </div>
+      <div class="metric">
+        <div class="metric-n d">0</div>
+        <div class="metric-l">Support Needed</div>
+        <div class="metric-d">Final test round</div>
+      </div>
+    </div>
+
+    <div class="lrn-grid rv d2" style="margin-top:16px;">
+      <div class="lrn">
+        <div class="lrn-n">01</div>
+        <div><div class="lrn-h">Delight is a UX strategy.</div><div class="lrn-b">Fun earns trust before demanding literacy. Front-load joy.</div></div>
+      </div>
+      <div class="lrn">
+        <div class="lrn-n">02</div>
+        <div><div class="lrn-h">Remove, don't bury.</div><div class="lrn-b">Hiding features creates anxiety. Removing them creates confidence.</div></div>
+      </div>
+      <div class="lrn">
+        <div class="lrn-n">03</div>
+        <div><div class="lrn-h">One accent, total clarity.</div><div class="lrn-b">A single interactive color means users never have to guess.</div></div>
+      </div>
+      <div class="lrn">
+        <div class="lrn-n">04</div>
+        <div><div class="lrn-h">Prototype the invisible first.</div><div class="lrn-b">Bluetooth pairing was the hardest interaction — and the least visual.</div></div>
+      </div>
+    </div>
+
+    <!-- Closing -->
+    <div class="closing rv d3" style="margin-top:16px;">
+      <div class="closing-inner">
+        <div class="closing-q">"The best interface gets out of the way and <em>lets the voice through.</em>"</div>
+        <div class="closing-b">AirMic taught me that when your voice is involved, every design failure is amplified — and every success creates genuine confidence.</div>
+        <div class="ctags">
+          <span class="ctag">iOS</span><span class="ctag">Figma</span>
+          <span class="ctag">Usability Testing</span><span class="ctag">SF Pro</span><span class="ctag">2025</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fi">
+    <div class="fl">
+      <div class="flm"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" width="16" height="16"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0014 0M12 22v-5M8 22h8"/></svg></div>
+      <span class="fln">AirMic</span>
+    </div>
+    <div class="fm"><strong>Niloy Kumar &amp; Shuvo Ahamed</strong>Product Designers · Dhaka, Bangladesh</div>
+    <div class="fr">Figma · Adobe Photoshop<br>December 2025</div>
+  </div>
+</footer>
+
+<script>
+const io = new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.07,rootMargin:'0px 0px -20px 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
